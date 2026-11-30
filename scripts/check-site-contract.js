@@ -23,33 +23,39 @@ const UA =
 
 /**
  * True when a real <script> opening tag loads core, non-slim jQuery
- * (jquery.min.js or jquery-<version>.min.js). HTML comments are stripped first.
- * src is read only from that opening tag's attributes (including a multiline
- * single-quoted CDN tag). src inside a script body, such as a document.write
- * string, does not count. jquery-ui, jquery.tmpl, and .slim. builds are not
- * enough. A bare window.jQuery assignment is not enough: inject.js needs $.getJSON.
+ * (jquery.min.js or jquery-<version>.min.js). HTML comments are skipped
+ * before a tag is read. src is read only from that opening tag's attributes
+ * (including a multiline single-quoted CDN tag). src inside a script body,
+ * such as a document.write string, does not count. jquery-ui, jquery.tmpl,
+ * and .slim. builds are not enough. A bare window.jQuery assignment is not
+ * enough: inject.js needs $.getJSON.
  * @param {string} html
  * @returns {boolean}
  */
 function hasCoreJquery(html) {
-  const text = html.replace(/<!--[\s\S]*?-->/g, '');
-  const openRe = /<script\b/gi;
   let pos = 0;
-  while (pos < text.length) {
+  const openRe = /<script\b/gi;
+  while (pos < html.length) {
+    const commentAt = html.indexOf('<!--', pos);
     openRe.lastIndex = pos;
-    const open = openRe.exec(text);
+    const open = openRe.exec(html);
+    if (commentAt !== -1 && (!open || commentAt < open.index)) {
+      const end = html.indexOf('-->', commentAt + 4);
+      pos = end === -1 ? html.length : end + 3;
+      continue;
+    }
     if (!open) {
       break;
     }
     const attrStart = open.index + open[0].length;
-    const tagEnd = text.indexOf('>', attrStart);
+    const tagEnd = html.indexOf('>', attrStart);
     if (tagEnd === -1) {
       break;
     }
-    const attrs = text.slice(attrStart, tagEnd);
+    const attrs = html.slice(attrStart, tagEnd);
     const bodyStart = tagEnd + 1;
-    const close = text.slice(bodyStart).match(/<\/script>/i);
-    pos = close ? bodyStart + close.index + close[0].length : text.length;
+    const close = html.slice(bodyStart).match(/<\/script>/i);
+    pos = close ? bodyStart + close.index + close[0].length : html.length;
 
     const srcMatch = /src\s*=\s*(?:"([^"]+)"|'([^']+)')/i.exec(attrs);
     if (!srcMatch) {
