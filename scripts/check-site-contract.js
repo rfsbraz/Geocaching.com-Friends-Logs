@@ -22,17 +22,40 @@ const UA =
   'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0 Safari/537.36';
 
 /**
- * True when HTML has a script src for core, non-slim jQuery (jquery.min.js or
- * jquery-<version>.min.js). jquery-ui, jquery.tmpl, and .slim. builds are not enough.
- * A bare window.jQuery assignment is not enough: inject.js needs $.getJSON.
+ * True when a real <script> opening tag loads core, non-slim jQuery
+ * (jquery.min.js or jquery-<version>.min.js). HTML comments are stripped first.
+ * src is read only from that opening tag's attributes (including a multiline
+ * single-quoted CDN tag). src inside a script body, such as a document.write
+ * string, does not count. jquery-ui, jquery.tmpl, and .slim. builds are not
+ * enough. A bare window.jQuery assignment is not enough: inject.js needs $.getJSON.
  * @param {string} html
  * @returns {boolean}
  */
 function hasCoreJquery(html) {
-  const srcRe = /src\s*=\s*(?:"([^"]+)"|'([^']+)')/gi;
-  let m;
-  while ((m = srcRe.exec(html))) {
-    const file = (m[1] || m[2]).split('?')[0].split('/').pop().toLowerCase();
+  const text = html.replace(/<!--[\s\S]*?-->/g, '');
+  const openRe = /<script\b/gi;
+  let pos = 0;
+  while (pos < text.length) {
+    openRe.lastIndex = pos;
+    const open = openRe.exec(text);
+    if (!open) {
+      break;
+    }
+    const attrStart = open.index + open[0].length;
+    const tagEnd = text.indexOf('>', attrStart);
+    if (tagEnd === -1) {
+      break;
+    }
+    const attrs = text.slice(attrStart, tagEnd);
+    const bodyStart = tagEnd + 1;
+    const close = text.slice(bodyStart).match(/<\/script>/i);
+    pos = close ? bodyStart + close.index + close[0].length : text.length;
+
+    const srcMatch = /src\s*=\s*(?:"([^"]+)"|'([^']+)')/i.exec(attrs);
+    if (!srcMatch) {
+      continue;
+    }
+    const file = (srcMatch[1] || srcMatch[2]).split('?')[0].split('/').pop().toLowerCase();
     if (
       file.includes('.slim.') ||
       file.includes('jquery-ui') ||
@@ -173,4 +196,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { checkContract, inspectLogbook };
+module.exports = { checkContract, inspectLogbook, hasCoreJquery };

@@ -34,6 +34,24 @@ function htmlWithJquerySrcs(srcs) {
   return without.replace('</head>', tags + '\n</head>');
 }
 
+/**
+ * Inject a raw HTML snippet in place of the fixture's jQuery tags.
+ * Use this to test live multiline tags, comments, and document.write fallbacks
+ * without rewriting the captured fixture.
+ */
+function htmlWithJquerySnippet(snippet) {
+  return htmlWithJquerySrcs([]).replace('</head>', snippet + '\n</head>');
+}
+
+const LIVE_MULTILINE_CDN =
+  '<script\n' +
+  "    src='https://code.jquery.com/jquery-3.5.1.min.js'\n" +
+  "    integrity='sha256-test'\n" +
+  "    crossorigin='anonymous'></script>";
+
+const LIVE_DOCUMENT_WRITE_FALLBACK =
+  '<script>window.jQuery || document.write(\'<script src="/app/dist/jquery.min.js"><\\/script>\')</script>';
+
 describe('geocaching.com site contract (#86)', () => {
   test('saved fixture satisfies the contract', () => {
     expect(checkContract(html, bundle)).toEqual([]);
@@ -159,6 +177,37 @@ describe('geocaching.com site contract (#86)', () => {
           'https://code.jquery.com/ui/1.12.1/jquery-ui.min.js',
           '/app/dist/jquery.min.js'
         ]),
+        bundle
+      )
+    ).toEqual([]);
+  });
+
+  test('fails when the CDN tag is slim even if document.write has jquery.min.js', () => {
+    const slimCdn =
+      '<script\n' +
+      "    src='https://code.jquery.com/jquery-3.5.1.slim.min.js'\n" +
+      "    integrity='sha256-test'\n" +
+      "    crossorigin='anonymous'></script>";
+    expect(
+      checkContract(htmlWithJquerySnippet(slimCdn + '\n' + LIVE_DOCUMENT_WRITE_FALLBACK), bundle)
+    ).toContainEqual(expect.stringContaining('jQuery'));
+  });
+
+  test('fails when the core jQuery tag is commented out and there is no fallback', () => {
+    const commented = '<!--\n' + LIVE_MULTILINE_CDN + '\n-->';
+    expect(checkContract(htmlWithJquerySnippet(commented), bundle)).toContainEqual(
+      expect.stringContaining('jQuery')
+    );
+  });
+
+  test('accepts the live multiline CDN script tag alone', () => {
+    expect(checkContract(htmlWithJquerySnippet(LIVE_MULTILINE_CDN), bundle)).toEqual([]);
+  });
+
+  test('accepts /app/dist/jquery.min.js as a real script tag', () => {
+    expect(
+      checkContract(
+        htmlWithJquerySnippet('<script src="/app/dist/jquery.min.js"></script>'),
         bundle
       )
     ).toEqual([]);
