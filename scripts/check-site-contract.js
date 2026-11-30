@@ -22,6 +22,33 @@ const UA =
   'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0 Safari/537.36';
 
 /**
+ * True when HTML has a script src for core, non-slim jQuery (jquery.min.js or
+ * jquery-<version>.min.js). jquery-ui, jquery.tmpl, and .slim. builds are not enough.
+ * A bare window.jQuery assignment is not enough: inject.js needs $.getJSON.
+ * @param {string} html
+ * @returns {boolean}
+ */
+function hasCoreJquery(html) {
+  const srcRe = /src\s*=\s*(?:"([^"]+)"|'([^']+)')/gi;
+  let m;
+  while ((m = srcRe.exec(html))) {
+    const file = (m[1] || m[2]).split('?')[0].split('/').pop().toLowerCase();
+    if (
+      file.includes('.slim.') ||
+      file.includes('jquery-ui') ||
+      file.includes('jquery.tmpl') ||
+      file.includes('jquery-tmpl')
+    ) {
+      continue;
+    }
+    if (/^jquery(?:-\d+(?:\.\d+)*)?\.min\.js$/.test(file)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
  * Check the page HTML and the cachedetails-main bundle against the contract.
  * @param {string} html - Cache page HTML
  * @param {string} bundle - cachedetails-main bundle source ('' if unavailable)
@@ -32,8 +59,8 @@ function checkContract(html, bundle) {
   if (!/\buserToken\s*=\s*'[^']+'/.test(html)) {
     failures.push('userToken assignment not found in page HTML');
   }
-  if (!/jquery[^"'\s>]*\.js/i.test(html) && !/window\.jQuery/.test(html)) {
-    failures.push('page jQuery ($) not referenced');
+  if (!hasCoreJquery(html)) {
+    failures.push('core jQuery script (jquery.min.js) not found');
   }
   const tmpl = html.match(/<script id="tmpl_CacheLogRow"[^>]*>([\s\S]*?)<\/script>/);
   if (!tmpl) {
@@ -79,6 +106,9 @@ function inspectLogbook(status, bodyText) {
   const failures = [];
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
     return ['/seek/geocache.logbook response is not a JSON object'];
+  }
+  if (payload.status !== 'success') {
+    failures.push('logbook response status is not success');
   }
   if (!payload.pageInfo || typeof payload.pageInfo.rows !== 'number') {
     failures.push('logbook response missing pageInfo.rows number');

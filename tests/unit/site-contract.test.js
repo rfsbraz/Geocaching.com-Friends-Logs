@@ -15,6 +15,25 @@ const logbook = {
   pageInfo: { idx: 1, size: 5, totalRows: 0, totalPages: 1, rows: 0 }
 };
 
+/**
+ * Swap the fixture's core jQuery tags for the given script srcs.
+ * Also drops the window.jQuery fallback so only those srcs are tested.
+ */
+function htmlWithJquerySrcs(srcs) {
+  const without = html
+    .replace(
+      /\s*<script src="https:\/\/code\.jquery\.com\/jquery-3\.5\.1\.min\.js"><\/script>\r?\n/,
+      '\n'
+    )
+    .replace(
+      /\s*<script>window\.jQuery \|\| document\.write\('<script src="\/app\/dist\/jquery\.min\.js"><\\\/script>'\)<\/script>\r?\n/,
+      '\n'
+    )
+    .replace(/window\.jQuery/g, 'window.noJquery');
+  const tags = srcs.map(src => '    <script src="' + src + '"></script>').join('\n');
+  return without.replace('</head>', tags + '\n</head>');
+}
+
 describe('geocaching.com site contract (#86)', () => {
   test('saved fixture satisfies the contract', () => {
     expect(checkContract(html, bundle)).toEqual([]);
@@ -86,5 +105,62 @@ describe('geocaching.com site contract (#86)', () => {
 
   test('accepts an empty but well-shaped logbook response', () => {
     expect(inspectLogbook(200, JSON.stringify(logbook))).toEqual([]);
+  });
+
+  test('fails when the logbook status is not success', () => {
+    const shaped = {
+      status: 'error',
+      data: [],
+      pageInfo: { idx: 1, size: 5, totalRows: 0, totalPages: 1, rows: 0 }
+    };
+    expect(inspectLogbook(200, JSON.stringify(shaped))).toContainEqual(
+      expect.stringContaining('status')
+    );
+    const missing = {
+      data: [],
+      pageInfo: { idx: 1, size: 5, totalRows: 0, totalPages: 1, rows: 0 }
+    };
+    expect(inspectLogbook(200, JSON.stringify(missing))).toContainEqual(
+      expect.stringContaining('status')
+    );
+  });
+
+  test('fails when only slim, tmpl, or jquery-ui is present', () => {
+    expect(
+      checkContract(
+        htmlWithJquerySrcs(['https://code.jquery.com/jquery-3.5.1.slim.min.js']),
+        bundle
+      )
+    ).toContainEqual(expect.stringContaining('jQuery'));
+    expect(
+      checkContract(htmlWithJquerySrcs(['https://code.jquery.com/jquery.tmpl.min.js']), bundle)
+    ).toContainEqual(expect.stringContaining('jQuery'));
+    expect(
+      checkContract(
+        htmlWithJquerySrcs(['https://code.jquery.com/ui/1.12.1/jquery-ui.min.js']),
+        bundle
+      )
+    ).toContainEqual(expect.stringContaining('jQuery'));
+  });
+
+  test('does not treat bare window.jQuery as enough', () => {
+    const onlyWindow = htmlWithJquerySrcs([]).replace(
+      '</head>',
+      '    <script>window.jQuery = function () {};</script>\n</head>'
+    );
+    expect(checkContract(onlyWindow, bundle)).toContainEqual(expect.stringContaining('jQuery'));
+  });
+
+  test('accepts the live core jQuery script tags', () => {
+    expect(
+      checkContract(
+        htmlWithJquerySrcs([
+          'https://code.jquery.com/jquery-3.5.1.min.js',
+          'https://code.jquery.com/ui/1.12.1/jquery-ui.min.js',
+          '/app/dist/jquery.min.js'
+        ]),
+        bundle
+      )
+    ).toEqual([]);
   });
 });
