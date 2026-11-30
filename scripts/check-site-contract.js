@@ -5,10 +5,15 @@
  * Usage:
  *   node scripts/check-site-contract.js [cache-page-url]
  *
- * Fetches a public cache page logged out plus its cachedetails-main bundle and
- * asserts each contract point. Exits 1 with a list of failures on drift.
- * Logged-out pages do not render the logbook table, so the table is checked
- * through the bundle that populates it.
+ * Fetches a public cache page logged out plus its cachedetails-main bundle, then
+ * probes /seek/geocache.logbook without a token, and asserts each contract point.
+ * Exits 1 with a list of failures on drift.
+ *
+ * Logged-out pages do not render the logbook table, so #cache_logs_table is
+ * checked through the bundle that populates it. The logbook endpoint is called
+ * without tkn: a public page still assigns a long userToken, which looks like a
+ * secret and must not be logged or committed. The unauthenticated response is
+ * empty but already has the pageInfo.rows / data shape inject.js reads.
  */
 'use strict';
 
@@ -26,6 +31,9 @@ function checkContract(html, bundle) {
   const failures = [];
   if (!/\buserToken\s*=\s*'[^']+'/.test(html)) {
     failures.push('userToken assignment not found in page HTML');
+  }
+  if (!/jquery[^"'\s>]*\.js/i.test(html) && !/window\.jQuery/.test(html)) {
+    failures.push('page jQuery ($) not referenced');
   }
   const tmpl = html.match(/<script id="tmpl_CacheLogRow"[^>]*>([\s\S]*?)<\/script>/);
   if (!tmpl) {
@@ -49,24 +57,83 @@ function checkContract(html, bundle) {
   return failures;
 }
 
+/**
+ * Check a /seek/geocache.logbook HTTP response against the shape inject.js reads.
+ * @param {number} status - HTTP status
+ * @param {string} bodyText - Raw response body
+ * @returns {string[]} Failures; empty means the contract holds
+ */
+function inspectLogbook(status, bodyText) {
+  if (status === 401 || status === 403) {
+    return ['/seek/geocache.logbook returned HTTP ' + status + ' (auth required)'];
+  }
+  if (!(status >= 200 && status < 300)) {
+    return ['/seek/geocache.logbook returned HTTP ' + status];
+  }
+  let payload;
+  try {
+    payload = JSON.parse(bodyText);
+  } catch {
+    return ['/seek/geocache.logbook did not return JSON'];
+  }
+  const failures = [];
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    return ['/seek/geocache.logbook response is not a JSON object'];
+  }
+  if (!payload.pageInfo || typeof payload.pageInfo.rows !== 'number') {
+    failures.push('logbook response missing pageInfo.rows number');
+  }
+  if (!Array.isArray(payload.data)) {
+    failures.push('logbook response missing data array');
+  }
+  return failures;
+}
+
 async function main() {
   const url = process.argv[2] || DEFAULT_URL;
-  const get = async u => {
-    const res = await fetch(u, { headers: { 'User-Agent': UA } });
-    if (!res.ok) {
-      throw new Error(`${u} -> HTTP ${res.status}`);
-    }
-    return res.text();
+  const get = async (u, headers) => {
+    const res = await fetch(u, {
+      headers: Object.assign({ 'User-Agent': UA }, headers)
+    });
+    return { status: res.status, url: res.url, text: await res.text() };
   };
-  const html = await get(url);
+  const page = await get(url);
+  if (!(page.status >= 200 && page.status < 300)) {
+    throw new Error(url + ' -> HTTP ' + page.status);
+  }
+  const html = page.text;
   const m = html.match(/src="(\/bundle\/cachedetails-main\?[^"]+)"/);
-  const bundle = m ? await get(new URL(m[1], url).href) : '';
+  let bundle = '';
+  if (m) {
+    const bundleRes = await get(new URL(m[1], url).href);
+    if (!(bundleRes.status >= 200 && bundleRes.status < 300)) {
+      throw new Error('cachedetails-main bundle -> HTTP ' + bundleRes.status);
+    }
+    bundle = bundleRes.text;
+  }
   const failures = checkContract(html, bundle);
+
+  const logbookUrl = new URL(
+    '/seek/geocache.logbook?idx=1&num=5&sp=false&sf=false&decrypt=false',
+    url
+  ).href;
+  const logbook = await get(logbookUrl, {
+    Accept: 'application/json, text/javascript, */*; q=0.01',
+    Referer: url,
+    'X-Requested-With': 'XMLHttpRequest'
+  });
+  failures.push.apply(failures, inspectLogbook(logbook.status, logbook.text));
+
   if (failures.length) {
     console.error('Site contract drift:\n- ' + failures.join('\n- '));
     process.exit(1);
   }
   console.log('Site contract OK for ' + url);
+  console.log(
+    'Logbook /seek/geocache.logbook HTTP ' +
+      logbook.status +
+      ' has pageInfo.rows and data (no token sent)'
+  );
 }
 
 if (require.main === module) {
@@ -76,4 +143,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { checkContract };
+module.exports = { checkContract, inspectLogbook };

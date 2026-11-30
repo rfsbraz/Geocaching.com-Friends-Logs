@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { checkContract } = require('../../scripts/check-site-contract');
+const { checkContract, inspectLogbook } = require('../../scripts/check-site-contract');
 
 // Trimmed, token-free logged-out cache page (see the comment at the top of the fixture).
 const html = fs.readFileSync(
@@ -9,6 +9,11 @@ const html = fs.readFileSync(
 );
 // The two strings inject.js depends on in the site's cachedetails-main bundle.
 const bundle = 'n=$("#cache_logs_table");fetch("/seek/geocache.logbook?"+f)';
+const logbook = {
+  status: 'success',
+  data: [],
+  pageInfo: { idx: 1, size: 5, totalRows: 0, totalPages: 1, rows: 0 }
+};
 
 describe('geocaching.com site contract (#86)', () => {
   test('saved fixture satisfies the contract', () => {
@@ -48,5 +53,38 @@ describe('geocaching.com site contract (#86)', () => {
     expect(
       checkContract(html, bundle.replace('/seek/geocache.logbook', '/api/logs'))
     ).toContainEqual(expect.stringContaining('/seek/geocache.logbook'));
+  });
+
+  test('fails when page jQuery is missing', () => {
+    const noJquery = html
+      .replace(/jquery[^"'\s>]*/gi, 'other')
+      .replace(/window\.jQuery/g, 'window.noJquery');
+    expect(checkContract(noJquery, bundle)).toContainEqual(expect.stringContaining('jQuery'));
+  });
+
+  test('fails when the logbook response shape drifts', () => {
+    expect(inspectLogbook(200, JSON.stringify({ status: 'success' }))).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining('pageInfo.rows'),
+        expect.stringContaining('data')
+      ])
+    );
+    expect(inspectLogbook(200, JSON.stringify({ data: {}, pageInfo: { rows: '2' } }))).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining('pageInfo.rows'),
+        expect.stringContaining('data')
+      ])
+    );
+  });
+
+  test('fails clearly when the logbook endpoint requires auth or is down', () => {
+    expect(inspectLogbook(401, '')).toEqual([expect.stringContaining('HTTP 401')]);
+    expect(inspectLogbook(403, '')).toEqual([expect.stringContaining('HTTP 403')]);
+    expect(inspectLogbook(500, 'oops')).toEqual([expect.stringContaining('HTTP 500')]);
+    expect(inspectLogbook(200, '<html>not json</html>')).toEqual([expect.stringContaining('JSON')]);
+  });
+
+  test('accepts an empty but well-shaped logbook response', () => {
+    expect(inspectLogbook(200, JSON.stringify(logbook))).toEqual([]);
   });
 });
