@@ -1,6 +1,10 @@
 const fs = require('fs');
 const path = require('path');
-const { checkContract, inspectLogbook } = require('../../scripts/check-site-contract');
+const {
+  checkContract,
+  inspectLogbook,
+  hasCoreJquery
+} = require('../../scripts/check-site-contract');
 
 // Trimmed, token-free logged-out cache page (see the comment at the top of the fixture).
 const html = fs.readFileSync(
@@ -211,5 +215,30 @@ describe('geocaching.com site contract (#86)', () => {
         bundle
       )
     ).toEqual([]);
+  });
+
+  test('does not treat data-src of core jQuery as a real src', () => {
+    const tag = '<script data-src="/app/dist/jquery.min.js"></script>';
+    expect(hasCoreJquery(tag)).toBe(false);
+    expect(checkContract(htmlWithJquerySnippet(tag), bundle)).toContainEqual(
+      expect.stringContaining('jQuery')
+    );
+  });
+
+  test('does not treat ng-src of core jQuery as a real src', () => {
+    const tag = '<script ng-src="/app/dist/jquery.min.js"></script>';
+    expect(hasCoreJquery(tag)).toBe(false);
+    expect(checkContract(htmlWithJquerySnippet(tag), bundle)).toContainEqual(
+      expect.stringContaining('jQuery')
+    );
+  });
+
+  test('does not count a tag whose real src is slim even if data-src is core', () => {
+    const tag =
+      '<script data-src="/app/dist/jquery.min.js" src="jquery-3.5.1.slim.min.js"></script>';
+    expect(hasCoreJquery(tag)).toBe(false);
+    expect(checkContract(htmlWithJquerySnippet(tag), bundle)).toContainEqual(
+      expect.stringContaining('jQuery')
+    );
   });
 });

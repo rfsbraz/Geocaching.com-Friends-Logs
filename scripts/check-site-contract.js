@@ -24,9 +24,11 @@ const UA =
 /**
  * True when a real <script> opening tag loads core, non-slim jQuery
  * (jquery.min.js or jquery-<version>.min.js). HTML comments are skipped
- * before a tag is read. src is read only from that opening tag's attributes
- * (including a multiline single-quoted CDN tag). src inside a script body,
- * such as a document.write string, does not count. jquery-ui, jquery.tmpl,
+ * before a tag is read. src is read only from a complete src attribute on
+ * that opening tag (start of the attribute string or after whitespace,
+ * including a multiline single-quoted CDN tag). data-src and ng-src do not
+ * count. src inside a script body, such as a document.write string, does not
+ * count. jquery-ui, jquery.tmpl,
  * and .slim. builds are not enough. A bare window.jQuery assignment is not
  * enough: inject.js needs $.getJSON.
  * @param {string} html
@@ -57,7 +59,7 @@ function hasCoreJquery(html) {
     const close = html.slice(bodyStart).match(/<\/script>/i);
     pos = close ? bodyStart + close.index + close[0].length : html.length;
 
-    const srcMatch = /src\s*=\s*(?:"([^"]+)"|'([^']+)')/i.exec(attrs);
+    const srcMatch = /(?:^|\s)src\s*=\s*(?:"([^"]+)"|'([^']+)')/i.exec(attrs);
     if (!srcMatch) {
       continue;
     }
