@@ -50,6 +50,7 @@
   },
   "overrides": {
     "minimatch": ">=11.0.1",
-    "deepmerge": "npm:@stackline/deepmerge@^1.1.2"
+    "deepmerge": "npm:@stackline/deepmerge@^1.1.2",
+    "glob": "^14.0.6"
   }
 }
