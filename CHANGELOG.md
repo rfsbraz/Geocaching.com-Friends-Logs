@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.8.1](https://github.com/rfsbraz/Geocaching.com-Friends-Logs/compare/v2.8.0...v2.8.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** bump minimatch and glob to clear dev audit alerts ([#185](https://github.com/rfsbraz/Geocaching.com-Friends-Logs/issues/185)) ([594148e](https://github.com/rfsbraz/Geocaching.com-Friends-Logs/commit/594148e4c02a6b7d4bd0fc81a3b5740001b00c09))
+* **deps:** bump minimatch to &gt;=11.0.1 (Dependabot [#60](https://github.com/rfsbraz/Geocaching.com-Friends-Logs/issues/60)) ([#167](https://github.com/rfsbraz/Geocaching.com-Friends-Logs/issues/167)) ([631b68e](https://github.com/rfsbraz/Geocaching.com-Friends-Logs/commit/631b68e4de86d762030aaabb98e412a78382aab2))
+* **deps:** replace deepmerge 4.3.1 (Dependabot [#57](https://github.com/rfsbraz/Geocaching.com-Friends-Logs/issues/57)) ([#169](https://github.com/rfsbraz/Geocaching.com-Friends-Logs/issues/169)) ([9446615](https://github.com/rfsbraz/Geocaching.com-Friends-Logs/commit/9446615e70456b12e4c04992fb01daafbb3752a3))
+
+
+### Documentation
+
+* **manifest:** use Marketing-approved short description ([#179](https://github.com/rfsbraz/Geocaching.com-Friends-Logs/issues/179)) ([feb3990](https://github.com/rfsbraz/Geocaching.com-Friends-Logs/commit/feb399076098b86e34f57b4c07e2903cf5256dac))
+
 ## [2.8.0](https://github.com/rfsbraz/Geocaching.com-Friends-Logs/compare/v2.7.0...v2.8.0) (2026-11-05)
 
 
