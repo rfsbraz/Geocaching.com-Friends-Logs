@@ -3,8 +3,8 @@
 <img src="icons/icon128.png" alt="Geocaching Friends Logs icon" width="96" height="96" />
 
 [![CI](https://github.com/rfsbraz/Geocaching.com-Friends-Logs/actions/workflows/ci.yml/badge.svg)](https://github.com/rfsbraz/Geocaching.com-Friends-Logs/actions/workflows/ci.yml)
-[![Chrome Web Store Users](https://img.shields.io/chrome-web-store/users/bgildcbomgimjfoblhlhmaehaeieeaam)](https://chrome.google.com/webstore/detail/geocachingcom-friends-log/bgildcbomgimjfoblhlhmaehaeieeaam)
-[![Firefox Add-on Users](https://img.shields.io/amo/users/geocaching-friends-logs)](https://addons.mozilla.org/firefox/addon/geocaching-com-friends-logs/)
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/bgildcbomgimjfoblhlhmaehaeieeaam)](https://chrome.google.com/webstore/detail/geocachingcom-friends-log/bgildcbomgimjfoblhlhmaehaeieeaam)
+[![Firefox Add-on Users](https://img.shields.io/amo/users/geocaching-com-friends-logs)](https://addons.mozilla.org/firefox/addon/geocaching-com-friends-logs/)
 [![Edge Add-ons Users](https://img.shields.io/badge/dynamic/json?label=Edge%20Add-ons%20Users&query=activeInstallCount&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fddbfbobfccafkoabbcmpkbpofbkfgikc)](https://microsoftedge.microsoft.com/addons/detail/ddbfbobfccafkoabbcmpkbpofbkfgikc)
 [![Opera](https://img.shields.io/badge/Opera-Chrome%20Web%20Store-c70000)](https://chrome.google.com/webstore/detail/geocachingcom-friends-log/bgildcbomgimjfoblhlhmaehaeieeaam)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)

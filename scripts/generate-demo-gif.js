@@ -8,6 +8,9 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
 const repo = path.resolve(__dirname, '..');
+const extensionVersion = JSON.parse(
+  fs.readFileSync(path.join(repo, 'package.json'), 'utf8')
+).version;
 const outDir = path.join(repo, 'store-listing', 'assets');
 const tmpDir = path.join(repo, 'store-listing', 'assets', '.demo-gif-tmp');
 const gifPath = path.join(outDir, 'demo-before-after.gif');
@@ -130,14 +133,14 @@ function friendsPayload() {
 
 async function captureFrame(browser, { withFriends, outPath }) {
   const page = await browser.newPage({
-    // Tall enough for friends pinned above plus the full original logbook rows.
-    viewport: { width: 980, height: 920 },
+    // Fits the after frame (friends pinned above the original logbook) without a tall empty band.
+    viewport: { width: 980, height: 660 },
     deviceScaleFactor: 1
   });
 
   await page.route('**/geocache/GC*', route =>
     route.fulfill({
-      contentType: 'text/html',
+      contentType: 'text/html; charset=utf-8',
       body: pageBody()
     })
   );
@@ -187,16 +190,19 @@ async function captureFrame(browser, { withFriends, outPath }) {
   );
 
   if (withFriends) {
-    await page.evaluate(labels => {
-      const s = document.createElement('script');
-      s.id = 'inject';
-      s.setAttribute('showFriendsLogs', 'true');
-      s.setAttribute('showMyLogs', 'false');
-      s.setAttribute('limit', '5');
-      s.setAttribute('data-labels', JSON.stringify(labels));
-      s.setAttribute('data-version', '2.8.1');
-      document.body.append(s);
-    }, labelsFor());
+    await page.evaluate(
+      ({ labels, extensionVersion }) => {
+        const s = document.createElement('script');
+        s.id = 'inject';
+        s.setAttribute('showFriendsLogs', 'true');
+        s.setAttribute('showMyLogs', 'false');
+        s.setAttribute('limit', '5');
+        s.setAttribute('data-labels', JSON.stringify(labels));
+        s.setAttribute('data-version', extensionVersion);
+        document.body.append(s);
+      },
+      { labels: labelsFor(), extensionVersion }
+    );
     await page.addScriptTag({ path: path.join(repo, 'inject.js') });
     await page.locator('.gcfl-friends-header').waitFor({ timeout: 10000 });
     await page.locator('.gcfl-logbook-header').waitFor({ timeout: 5000 });

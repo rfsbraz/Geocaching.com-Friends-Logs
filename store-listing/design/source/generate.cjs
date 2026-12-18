@@ -39,7 +39,7 @@ for(const [locale,t] of Object.entries(strings)){
   const logRow=(name,text)=>`<tr class="log-row"><td><div class="log-row-body"><div class="LogDisplayLeft"><a class="h5">${name}</a></div><div class="LogDisplayRight"><div class="LogText">${text}</div></div></div></td></tr>`;
   const logbookRows=[logRow(t.friend1,t.logs[0]),logRow('Wanderer',siteLog),logRow(t.friend2,t.logs[1])].join('');
   const body=read('tests/e2e/fixtures/mock-logbook-layout.html').replace('<h2>Test Cache</h2>',`<h2>${t.cache}</h2>`).replace(/(<table id="cache_logs_table"[^>]*>)\s*<tbody>[\s\S]*?<\/tbody>/,`$1<tbody>${logbookRows}</tbody>`);
-  await page.route('**/geocache/GC*',r=>r.fulfill({contentType:'text/html',body}));
+  await page.route('**/geocache/GC*',r=>r.fulfill({contentType:'text/html; charset=utf-8',body}));
   await page.route('**/seek/geocache.logbook*',r=>{const own=new URL(r.request().url()).searchParams.get('sp')==='true';const users=own?[t.self]:(state==='own'?[t.friend1]:[t.friend1,t.friend2]);const data=users.map((name,i)=>({LogID:(own?2000:1000)+i,UserName:name,AccountID:100+i,LogType:locale==='en'?'Found it':'Encontrada',LogText:t.logs[own?2:i],Visited:['10/26/2026','10/18/2026'][i],Images:[],LogGuid:'00000000-0000-0000-0000-000000000000'}));r.fulfill({contentType:'application/json',body:JSON.stringify({status:state==='error'?'error':'success',pageInfo:{rows:data.length},data:state==='error'?[]:data})});});
   await page.goto('https://www.geocaching.com/geocache/GC12345');
   await page.addStyleTag({path:path.join(repo,'style.css')});

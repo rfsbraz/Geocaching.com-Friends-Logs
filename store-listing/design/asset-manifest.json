@@ -35,22 +35,22 @@
       "file": "captures/pt-PT/error.png",
       "width": 2200,
       "height": 1800,
-      "bytes": 161881,
-      "sha256": "dad9c887af4a659581143de87a8e4bc322694343e2aea786b3a75e916017dd25"
+      "bytes": 159838,
+      "sha256": "45b5aee727a964b579ce479938956b806666cb73f1dd35e12eea1f6428f9e113"
     },
     {
       "file": "captures/pt-PT/friends.png",
       "width": 2200,
       "height": 1800,
-      "bytes": 161141,
-      "sha256": "3fbee9e91c71de6e0099c1f74c953cc8588ada992044389bf9197cf07905f2cd"
+      "bytes": 159209,
+      "sha256": "187d7ec66a56bb9d9e798cbc41518e5f3c4def2754e5a33f5679e98c397979ae"
     },
     {
       "file": "captures/pt-PT/own.png",
       "width": 2200,
       "height": 1800,
-      "bytes": 161400,
-      "sha256": "424d93d4fa46aba56df42a76ba90206b700270fd66b2d86b0327c093fac63fd8"
+      "bytes": 159482,
+      "sha256": "1052bae64ef02c1e7a07dd1591d014b2ea4e4d222127471f23d3f72e3dc7c319"
     },
     {
       "file": "captures/pt-PT/popup.png",
@@ -210,15 +210,15 @@
       "file": "screenshots/pt-PT/1-friends-1280x800.png",
       "width": 1280,
       "height": 800,
-      "bytes": 122000,
-      "sha256": "f5b0b00faef30b6a06fa2e648491120c01591ca92da20ba30ee816ef833422b1"
+      "bytes": 121911,
+      "sha256": "656b93130e241a41e275b3a874eb5d03afb304d9ce921346adca2ab7c254eb1b"
     },
     {
       "file": "screenshots/pt-PT/2-own-1280x800.png",
       "width": 1280,
       "height": 800,
-      "bytes": 127984,
-      "sha256": "d13e1d0d733cb66e44f94e20490ea79772af4aeacd9948e320f963adf11f4e4b"
+      "bytes": 128000,
+      "sha256": "244c246f562b1ac1a7c4224e4bf1a7a391bf90afd55135f9daeb862ac8b75195"
     },
     {
       "file": "screenshots/pt-PT/3-settings-1280x800.png",
@@ -231,8 +231,8 @@
       "file": "screenshots/pt-PT/4-error-1280x800.png",
       "width": 1280,
       "height": 800,
-      "bytes": 120673,
-      "sha256": "5e9bd0040c380d17828a79b75140e47820c99dd46805c29b0f7b42c45f1d9bd8"
+      "bytes": 120542,
+      "sha256": "4cb0a3b2220827ef65ef2f83a8d5ed4455a2030d5354e0defdd39aea924f6dea"
     }
   ]
 }
