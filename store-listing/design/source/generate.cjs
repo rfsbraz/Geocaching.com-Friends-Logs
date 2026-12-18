@@ -32,8 +32,12 @@ for(const [locale,t] of Object.entries(strings)){
  await popup.evaluate(origin=>document.querySelector('.header-icon').src=origin+'/kit/icons/icon-48.png',origin);
  await popup.locator('body').screenshot({path:path.join(out,`captures/${locale}/popup.png`)});await popup.close();
  for(const state of ['friends','own','error']){
-  const page=await browser.newPage({viewport:{width:1100,height:700},deviceScaleFactor:2});
-  const body=read('tests/e2e/fixtures/mock-logbook-layout.html').replace('<h2>Test Cache</h2>',`<h2>${t.cache}</h2>`).replace('SiteUser','Wanderer').replace('An existing logbook entry.',locale==='en'?'A good day out. Thank you for placing this cache.':'Um belo passeio. Obrigado por colocarem esta cache.');
+  const page=await browser.newPage({viewport:{width:1100,height:900},deviceScaleFactor:2});
+  // Keep friends in the original logbook: inject.js adds a sibling table and does not remove those rows.
+  const siteLog=locale==='en'?'A good day out. Thank you for placing this cache.':'Um belo passeio. Obrigado por colocarem esta cache.';
+  const logRow=(name,text)=>`<tr class="log-row"><td><div class="log-row-body"><div class="LogDisplayLeft"><a class="h5">${name}</a></div><div class="LogDisplayRight"><div class="LogText">${text}</div></div></div></td></tr>`;
+  const logbookRows=[logRow(t.friend1,t.logs[0]),logRow('Wanderer',siteLog),logRow(t.friend2,t.logs[1])].join('');
+  const body=read('tests/e2e/fixtures/mock-logbook-layout.html').replace('<h2>Test Cache</h2>',`<h2>${t.cache}</h2>`).replace(/(<table id="cache_logs_table"[^>]*>)\s*<tbody>[\s\S]*?<\/tbody>/,`$1<tbody>${logbookRows}</tbody>`);
   await page.route('**/geocache/GC*',r=>r.fulfill({contentType:'text/html',body}));
   await page.route('**/seek/geocache.logbook*',r=>{const own=new URL(r.request().url()).searchParams.get('sp')==='true';const users=own?[t.self]:(state==='own'?[t.friend1]:[t.friend1,t.friend2]);const data=users.map((name,i)=>({LogID:(own?2000:1000)+i,UserName:name,AccountID:100+i,LogType:locale==='en'?'Found it':'Encontrada',LogText:t.logs[own?2:i],Visited:['10/26/2026','10/18/2026'][i],Images:[],LogGuid:'00000000-0000-0000-0000-000000000000'}));r.fulfill({contentType:'application/json',body:JSON.stringify({status:state==='error'?'error':'success',pageInfo:{rows:data.length},data:state==='error'?[]:data})});});
   await page.goto('https://www.geocaching.com/geocache/GC12345');

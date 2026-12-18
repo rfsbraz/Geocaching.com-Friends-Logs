@@ -1,63 +1,63 @@
 {
-  "source_commit": "1036556ff376465a01ebc4c870263c7645574c3b",
+  "source_commit": "957d36a9b49400e81f152d619eb7f980ead0fc90",
   "version": "2.8.1",
   "generated": "2026-12-18",
   "assets": [
     {
       "file": "captures/en/error.png",
       "width": 2200,
-      "height": 1400,
-      "bytes": 113158,
-      "sha256": "61f7f49ee7d9a836c577894139f431f9138edbc1a46e81361cd1f13100432cdb"
+      "height": 1800,
+      "bytes": 148562,
+      "sha256": "6b10a67ec6759929b913b97de09cf1e993df99bca52a94f376a63fbef0b5f037"
     },
     {
       "file": "captures/en/friends.png",
       "width": 2200,
-      "height": 1400,
-      "bytes": 118827,
-      "sha256": "67bbd20695fbacd3f1b4b99c16a6ca8ba1bcbf286714cab1bb6136ee3fa2b48a"
+      "height": 1800,
+      "bytes": 154892,
+      "sha256": "f0042cf365581d9e2e21de25574782a75e715f5484dc547eda39386db0c9a1c1"
     },
     {
       "file": "captures/en/own.png",
       "width": 2200,
-      "height": 1400,
-      "bytes": 117187,
-      "sha256": "fdc6d200346cf67ae160d7be9f3a957b70c2b9083d3f317af063515e81639bf8"
+      "height": 1800,
+      "bytes": 153236,
+      "sha256": "abd0892f0999b48421be34eb3c7bee82fbb071f8a6766213087fd0abfc94b66b"
     },
     {
       "file": "captures/en/popup.png",
       "width": 640,
       "height": 972,
-      "bytes": 82812,
-      "sha256": "0668ee6273c11c7a15e9e5417a36296fc7ee83d4991c38d5e2992c75c2e4ce10"
+      "bytes": 82764,
+      "sha256": "b4bcf1b383b8c429506538e0ddc43c1331dde996686420b55661844f1b5b37e0"
     },
     {
       "file": "captures/pt-PT/error.png",
       "width": 2200,
-      "height": 1400,
-      "bytes": 124831,
-      "sha256": "335c2752cedff490b9d3f4eb73f29f55efa32cade5aa077612ddfccc20b76715"
+      "height": 1800,
+      "bytes": 161881,
+      "sha256": "dad9c887af4a659581143de87a8e4bc322694343e2aea786b3a75e916017dd25"
     },
     {
       "file": "captures/pt-PT/friends.png",
       "width": 2200,
-      "height": 1400,
-      "bytes": 123927,
-      "sha256": "ac5cb5672d16683169a2b3aa76bf62d61384ec24a2fb10fdfd275d3063affd1e"
+      "height": 1800,
+      "bytes": 161141,
+      "sha256": "3fbee9e91c71de6e0099c1f74c953cc8588ada992044389bf9197cf07905f2cd"
     },
     {
       "file": "captures/pt-PT/own.png",
       "width": 2200,
-      "height": 1400,
-      "bytes": 124194,
-      "sha256": "30959e7eb8987d11922a06a6b6136548b4ae3dcf61840245cc5e85cc62736f9b"
+      "height": 1800,
+      "bytes": 161400,
+      "sha256": "424d93d4fa46aba56df42a76ba90206b700270fd66b2d86b0327c093fac63fd8"
     },
     {
       "file": "captures/pt-PT/popup.png",
       "width": 640,
       "height": 1008,
-      "bytes": 90551,
-      "sha256": "cbe5e9834d6b039fda6d053ea2cb5c75c84ea01bc5f0471e78d167d48fff3316"
+      "bytes": 90480,
+      "sha256": "008531ac057064b6085b3c0d6cca5d37343f1e84159bf2903e975878e923035f"
     },
     {
       "file": "icons/chrome-store-128.png",
@@ -182,57 +182,57 @@
       "file": "screenshots/en/1-friends-1280x800.png",
       "width": 1280,
       "height": 800,
-      "bytes": 110656,
-      "sha256": "806a4bf06f1c28e187dae78b3f6a30a8cb37a5221c59ffb26de599487ec3683a"
+      "bytes": 114111,
+      "sha256": "ae18897e123ed4d5ca2b26dca7c601fa03668593fe14971b9bd959428508168e"
     },
     {
       "file": "screenshots/en/2-own-1280x800.png",
       "width": 1280,
       "height": 800,
-      "bytes": 114371,
-      "sha256": "5fb423bc0b05b384d90fb7b46ec8887c5211a464313dce4ade6e9434c638d982"
+      "bytes": 118097,
+      "sha256": "477e0fab2a8f8675dc543333745396d197424c57485c0fa095fd70834c4a7e9d"
     },
     {
       "file": "screenshots/en/3-settings-1280x800.png",
       "width": 1280,
       "height": 800,
-      "bytes": 133364,
-      "sha256": "cec047a4f068ed541dfaa73f7863667e7a779f5d2e7c13a9a07a8215e44e40e7"
+      "bytes": 133401,
+      "sha256": "848df0b178c68fc4bd7c2018deeb1a8cc766db022d3073d99aa4c455ffa97f78"
     },
     {
       "file": "screenshots/en/4-error-1280x800.png",
       "width": 1280,
       "height": 800,
-      "bytes": 109309,
-      "sha256": "e6b3dbc1714f477d5fa1a7886ec0d500ae31102071cdcc989f7c0773d34cb36c"
+      "bytes": 113332,
+      "sha256": "a8f1a60ea98d1d5a7ce573f27fbe6fa27758f169dc59c5c6763faa45b1f0c45e"
     },
     {
       "file": "screenshots/pt-PT/1-friends-1280x800.png",
       "width": 1280,
       "height": 800,
-      "bytes": 118165,
-      "sha256": "17917f531625c9da80b72a5f379eaed434228ef8e8b234c0c07ef5af56bbb1dc"
+      "bytes": 122000,
+      "sha256": "f5b0b00faef30b6a06fa2e648491120c01591ca92da20ba30ee816ef833422b1"
     },
     {
       "file": "screenshots/pt-PT/2-own-1280x800.png",
       "width": 1280,
       "height": 800,
-      "bytes": 123235,
-      "sha256": "67af464a7171caa7543d34194672855163a45d1dbb5daa174c67eb09ca5fd5a3"
+      "bytes": 127984,
+      "sha256": "d13e1d0d733cb66e44f94e20490ea79772af4aeacd9948e320f963adf11f4e4b"
     },
     {
       "file": "screenshots/pt-PT/3-settings-1280x800.png",
       "width": 1280,
       "height": 800,
-      "bytes": 145024,
-      "sha256": "4fdbd10ad97c69012b011cbc40dfb9e5cb57a47444f294df3cb1bab1244ccf8e"
+      "bytes": 145068,
+      "sha256": "86a61e2af2c9cbbded99c9189b01a9adc7dfe65865f10c4eb3c15cd80ea2f155"
     },
     {
       "file": "screenshots/pt-PT/4-error-1280x800.png",
       "width": 1280,
       "height": 800,
-      "bytes": 115326,
-      "sha256": "603b0db0d70d5eb1dde63107a5f5041e9cacc23a6ab6898bfd23a58878464a3e"
+      "bytes": 120673,
+      "sha256": "5e9bd0040c380d17828a79b75140e47820c99dd46805c29b0f7b42c45f1d9bd8"
     }
   ]
 }

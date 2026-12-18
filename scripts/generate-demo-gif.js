@@ -60,16 +60,14 @@ function logRow(name, text) {
           </tr>`;
 }
 
-function pageBody({ includeFriendsInLogbook }) {
-  // Without the extension, friends' finds sit in the ordinary logbook table.
-  // With it, inject.js pins the same fictional friends above a Logbook header.
-  const rows = includeFriendsInLogbook
-    ? [
-        logRow(fictional.friend1, fictional.logs[0]),
-        logRow('Wanderer', fictional.siteLog),
-        logRow(fictional.friend2, fictional.logs[1])
-      ].join('')
-    : logRow('Wanderer', fictional.siteLog);
+function pageBody() {
+  // Same logbook rows in both frames. inject.js adds a sibling friends table and
+  // leaves the original rows in place; do not strip friends from the after frame.
+  const rows = [
+    logRow(fictional.friend1, fictional.logs[0]),
+    logRow('Wanderer', fictional.siteLog),
+    logRow(fictional.friend2, fictional.logs[1])
+  ].join('');
 
   // Anchor on the logbook table id so we do not match the "<tbody>/" comment in the jQuery stub.
   return read('tests/e2e/fixtures/mock-logbook-layout.html')
@@ -113,14 +111,15 @@ function friendsPayload() {
 
 async function captureFrame(browser, { withFriends, outPath }) {
   const page = await browser.newPage({
-    viewport: { width: 980, height: 720 },
+    // Tall enough for friends pinned above plus the full original logbook rows.
+    viewport: { width: 980, height: 920 },
     deviceScaleFactor: 1
   });
 
   await page.route('**/geocache/GC*', route =>
     route.fulfill({
       contentType: 'text/html',
-      body: pageBody({ includeFriendsInLogbook: !withFriends })
+      body: pageBody()
     })
   );
   await page.route('**/seek/geocache.logbook*', route =>
