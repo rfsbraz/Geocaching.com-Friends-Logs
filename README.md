@@ -6,14 +6,14 @@
 [![Chrome Web Store Users](https://img.shields.io/chrome-web-store/users/bgildcbomgimjfoblhlhmaehaeieeaam)](https://chrome.google.com/webstore/detail/geocachingcom-friends-log/bgildcbomgimjfoblhlhmaehaeieeaam)
 [![Firefox Add-on Users](https://img.shields.io/amo/users/geocaching-friends-logs)](https://addons.mozilla.org/firefox/addon/geocaching-com-friends-logs/)
 [![Edge Add-ons Users](https://img.shields.io/badge/dynamic/json?label=Edge%20Add-ons%20Users&query=activeInstallCount&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fddbfbobfccafkoabbcmpkbpofbkfgikc)](https://microsoftedge.microsoft.com/addons/detail/ddbfbobfccafkoabbcmpkbpofbkfgikc)
-[![Opera Add-ons](https://img.shields.io/badge/Opera%20Add--ons-listed-c70000)](https://addons.opera.com/en/extensions/details/geocachingcom-friends-logs/)
+[![Opera](https://img.shields.io/badge/Opera-Chrome%20Web%20Store-c70000)](https://chrome.google.com/webstore/detail/geocachingcom-friends-log/bgildcbomgimjfoblhlhmaehaeieeaam)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 A browser extension that displays your friends' geocaching logs at the top of every cache listing page. Never scroll through hundreds of logs again - instantly see which friends have visited a cache and what they thought about it.
 
 ![Before and after: friends' logs mixed in the logbook, then pinned on top](store-listing/assets/demo-before-after.gif)
 
-_Before/after from the extension's real inject UI on a local cache-page fixture, with fictional names and logs. Edge users come from the public Add-ons API; Opera has no public users badge, so that badge is count-free._
+_Before/after from the extension's real inject UI on a local cache-page fixture, with fictional names and logs._
 
 ## Features
 
@@ -39,7 +39,7 @@ _Before/after from the extension's real inject UI on a local cache-page fixture,
 - **Chrome**: [Chrome Web Store](https://chrome.google.com/webstore/detail/geocachingcom-friends-log/bgildcbomgimjfoblhlhmaehaeieeaam)
 - **Firefox**: [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/geocaching-com-friends-logs/)
 - **Edge**: [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ddbfbobfccafkoabbcmpkbpofbkfgikc)
-- **Opera**: [Opera Add-ons](https://addons.opera.com/en/extensions/details/geocachingcom-friends-logs/)
+- **Opera**: Install from the [Chrome Web Store](https://chrome.google.com/webstore/detail/geocachingcom-friends-log/bgildcbomgimjfoblhlhmaehaeieeaam) (Opera can install Chrome extensions)
 - **Brave**: Install from the [Chrome Web Store](https://chrome.google.com/webstore/detail/geocachingcom-friends-log/bgildcbomgimjfoblhlhmaehaeieeaam) (Brave supports Chrome extensions natively)
 
 ### Manual Installation
