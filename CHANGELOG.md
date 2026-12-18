@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.8.2](https://github.com/rfsbraz/Geocaching.com-Friends-Logs/compare/v2.8.1...v2.8.2) (2026-12-18)
+
+
+### Documentation
+
+* README demo GIF and Edge/Opera badges ([#187](https://github.com/rfsbraz/Geocaching.com-Friends-Logs/issues/187)) ([af2e862](https://github.com/rfsbraz/Geocaching.com-Friends-Logs/commit/af2e8621c2a08b41ea77a7d7d4a82949135ca99d))
+
 ## [2.8.1](https://github.com/rfsbraz/Geocaching.com-Friends-Logs/compare/v2.8.0...v2.8.1) (2026-12-16)
 
 
