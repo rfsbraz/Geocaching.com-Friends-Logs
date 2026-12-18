@@ -6,12 +6,31 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
-const { chromium } = require('playwright');
 
 const repo = path.resolve(__dirname, '..');
 const outDir = path.join(repo, 'store-listing', 'assets');
 const tmpDir = path.join(repo, 'store-listing', 'assets', '.demo-gif-tmp');
 const gifPath = path.join(outDir, 'demo-before-after.gif');
+
+/**
+ * Turn a spawnSync('ffmpeg', ...) result into a clear Error.
+ * Missing FFmpeg (ENOENT) gets an install/PATH hint; other failures keep stderr.
+ * @param {import('node:child_process').SpawnSyncReturns<string>} result
+ * @param {string} step - short label for the FFmpeg step that failed
+ */
+function checkFfmpegResult(result, step) {
+  if (result.error) {
+    if (result.error.code === 'ENOENT') {
+      throw new Error(
+        `${step} failed: FFmpeg was not found. Install FFmpeg and make sure the ffmpeg binary is available on PATH.`
+      );
+    }
+    throw new Error(`${step} failed: ${result.error.message}`);
+  }
+  if (result.status !== 0) {
+    throw new Error(`${step} failed:\n${result.stderr || '(no stderr)'}`);
+  }
+}
 
 const fictional = {
   cache: 'The woodland lookout',
@@ -212,9 +231,7 @@ function buildGif(beforePng, afterPng, destGif) {
     ],
     { encoding: 'utf8' }
   );
-  if (result.status !== 0) {
-    throw new Error(`palettegen failed:\n${result.stderr}`);
-  }
+  checkFfmpegResult(result, 'palettegen');
 
   result = spawnSync(
     'ffmpeg',
@@ -236,17 +253,15 @@ function buildGif(beforePng, afterPng, destGif) {
     ],
     { encoding: 'utf8' }
   );
-  if (result.status !== 0) {
-    throw new Error(`paletteuse failed:\n${result.stderr}`);
-  }
+  checkFfmpegResult(result, 'paletteuse');
 }
 
-(async () => {
+async function main() {
+  const { chromium } = require('playwright');
   fs.mkdirSync(tmpDir, { recursive: true });
   const beforePng = path.join(tmpDir, 'before.png');
   const afterPng = path.join(tmpDir, 'after.png');
 
-  // Tiny static file server unused; routes fulfill pages. Keep chromium launch only.
   const browser = await chromium.launch({ headless: true });
   try {
     await captureFrame(browser, { withFriends: false, outPath: beforePng });
@@ -268,7 +283,13 @@ function buildGif(beforePng, afterPng, destGif) {
   console.log(
     `Also wrote stills ${path.relative(repo, stillBefore)} and ${path.relative(repo, stillAfter)}`
   );
-})().catch(err => {
-  console.error(err);
-  process.exitCode = 1;
-});
+}
+
+if (require.main === module) {
+  main().catch(err => {
+    console.error(err);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = { checkFfmpegResult, buildGif };
