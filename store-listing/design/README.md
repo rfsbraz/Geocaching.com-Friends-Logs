@@ -1,17 +1,17 @@
 # Store visual kit
 
-Artwork and listing copy prepared for version 2.7.0 from commit `434a18e7965de207fbb579dabfcaaf455d63dd8e`. Integration does not publish to any store. The canonical listing text remains in `../locales/`; the JSON in `metadata/` is a reviewed export snapshot.
+Artwork and listing copy refreshed for version 2.8.1. Integration does not publish to any store. The canonical listing text remains in `../locales/`; the JSON in `metadata/` is a reviewed export snapshot.
 
 ![Visual overview](preview.png)
 
 ## Upload files
 
-| Purpose | Chrome | Firefox | Edge |
-| --- | --- | --- | --- |
-| Icon | [128 px, padded](icons/chrome-store-128.png) | [64 px](icons/icon-64.png) | [300 px](icons/icon-300.png) |
-| Screenshots | `screenshots/en/` or `screenshots/pt-PT/` | Same files | Same files |
-| Small promo | `promo/<locale>/440x280.png` | Not applicable | Same files |
-| Large promo | `promo/<locale>/1400x560.png` | Not applicable | Same files |
+| Purpose     | Chrome                                       | Firefox                    | Edge                         |
+| ----------- | -------------------------------------------- | -------------------------- | ---------------------------- |
+| Icon        | [128 px, padded](icons/chrome-store-128.png) | [64 px](icons/icon-64.png) | [300 px](icons/icon-300.png) |
+| Screenshots | `screenshots/en/` or `screenshots/pt-PT/`    | Same files                 | Same files                   |
+| Small promo | `promo/<locale>/440x280.png`                 | Not applicable             | Same files                   |
+| Large promo | `promo/<locale>/1400x560.png`                | Not applicable             | Same files                   |
 
 Use screenshots in numeric order. Each is 1280 × 800. Promo images and screenshots are opaque PNGs; icons have transparency. The Chrome store icon has 16 px transparent padding on each side. The SVG master and PNG sizes from 16 through 1024 px are included. The new mark is original artwork, not the official Geocaching symbol.
 

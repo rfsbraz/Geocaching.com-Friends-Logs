@@ -3,15 +3,17 @@
 <img src="icons/icon128.png" alt="Geocaching Friends Logs icon" width="96" height="96" />
 
 [![CI](https://github.com/rfsbraz/Geocaching.com-Friends-Logs/actions/workflows/ci.yml/badge.svg)](https://github.com/rfsbraz/Geocaching.com-Friends-Logs/actions/workflows/ci.yml)
-[![Chrome Web Store Users](https://img.shields.io/chrome-web-store/users/bgildcbomgimjfoblhlhmaehaeieeaam)](https://chrome.google.com/webstore/detail/geocachingcom-friends-log/bgildcbomgimjfoblhlhmaehaeieeaam)
-[![Firefox Add-on Users](https://img.shields.io/amo/users/geocaching-friends-logs)](https://addons.mozilla.org/firefox/addon/geocaching-com-friends-logs/)
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/bgildcbomgimjfoblhlhmaehaeieeaam)](https://chrome.google.com/webstore/detail/geocachingcom-friends-log/bgildcbomgimjfoblhlhmaehaeieeaam)
+[![Firefox Add-on Users](https://img.shields.io/amo/users/geocaching-com-friends-logs)](https://addons.mozilla.org/firefox/addon/geocaching-com-friends-logs/)
+[![Edge Add-ons Users](https://img.shields.io/badge/dynamic/json?label=Edge%20Add-ons%20Users&query=activeInstallCount&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fddbfbobfccafkoabbcmpkbpofbkfgikc)](https://microsoftedge.microsoft.com/addons/detail/ddbfbobfccafkoabbcmpkbpofbkfgikc)
+[![Opera](https://img.shields.io/badge/Opera-Chrome%20Web%20Store-c70000)](https://chrome.google.com/webstore/detail/geocachingcom-friends-log/bgildcbomgimjfoblhlhmaehaeieeaam)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 A browser extension that displays your friends' geocaching logs at the top of every cache listing page. Never scroll through hundreds of logs again - instantly see which friends have visited a cache and what they thought about it.
 
-![Friends logs above the logbook](store-listing/assets/en-1-friends-1280x800.png)
+![Before and after: friends' logs mixed in the logbook, then pinned on top](store-listing/assets/demo-before-after.gif)
 
-_Actual extension components on a reduced cache-page fixture, with fictional names and logs. The popup previews the new icon._
+_Before/after from the extension's real inject UI on a local cache-page fixture, with fictional names and logs._
 
 ## Features
 
