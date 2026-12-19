@@ -1,7 +1,8 @@
-<!-- Trimmed from the logged-out https://www.geocaching.com/geocache/GC9P5DP page, fetched 2026-10-12.
-     Only the logbook contract is kept: page globals, the log row templates and their registration.
-     userToken is redacted. Logged-out pages do not render #cache_logs_table; the site bundle
-     (cachedetails-main) still targets it. Live check: node scripts/check-site-contract.js -->
+<!-- Trimmed from the logged-out https://www.geocaching.com/geocache/GC9P5DP page, fetched 2026-10-12,
+     jquery tags refreshed 2026-11-30. Only the logbook contract is kept: page jQuery, page globals,
+     the log row templates and their registration. userToken is redacted and must stay redacted.
+     Logged-out pages do not render #cache_logs_table; the site bundle (cachedetails-main) still
+     targets it. Live check: node scripts/check-site-contract.js -->
 <html><head>
     <script type="text/javascript">
         var userToken = null,
@@ -11,6 +12,8 @@
             initialLogs = null, totalLogs = 0, includeAvatars = false;
 
     </script>
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script>window.jQuery || document.write('<script src="/app/dist/jquery.min.js"><\/script>')</script>
 </head><body>
     <script id="tmpl_CacheLogRow" type="text/x-jquery-tmpl">
         <tr class="log-row l-${LogID}" data-encoded="${IsEncoded}">

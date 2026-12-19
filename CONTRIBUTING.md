@@ -56,8 +56,12 @@ npm test
 # Validate the build
 npm run build
 
-# Check the live geocaching.com page still matches what inject.js expects
-node scripts/check-site-contract.js [cache-page-url]
+# Check the live geocaching.com page still matches what inject.js expects.
+# This is also a weekly + manual GitHub Actions workflow (Site contract canary).
+# Do not commit tests/e2e/fixtures/real-pages/: a captured page can include a live
+# userToken. Redact that value first if you save a page for local real-page tests.
+npm run check:site-contract
+# or: node scripts/check-site-contract.js [cache-page-url]
 ```
 
 To test the extension in your browser:

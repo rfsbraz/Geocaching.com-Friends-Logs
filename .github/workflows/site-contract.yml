@@ -1,0 +1,49 @@
+name: Site contract canary
+
+# Weekly (and on demand) check that a public geocaching.com cache page and the
+# /seek/geocache.logbook endpoint still match what inject.js expects. Logged
+# out only: no cookies, no secrets, no page userToken. See
+# scripts/check-site-contract.js and issue #86.
+# A failed run is an issue-worthy alert that the live site contract drifted.
+
+on:
+  schedule:
+    - cron: '7 3 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '20'
+
+      - name: Probe the live geocaching.com contract
+        run: node scripts/check-site-contract.js
+
+  keepalive:
+    # GitHub disables scheduled workflows after 60 days without repository activity.
+    # Re-enabling this workflow through the API resets that timer. No commits needed.
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Keep this schedule enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/site-contract.yml/enable" --silent
