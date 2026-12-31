@@ -20,27 +20,27 @@
     "description": "Button in the rating prompt on the cache page that dismisses the prompt for good."
   },
   "popupShowFriends": {
-    "message": "Show friends' logs",
+    "message": "Logs von Freunden anzeigen",
     "description": "Popup toggle that shows the friends' logs at the top of cache pages."
   },
   "popupShowFriendsHint": {
-    "message": "Highlight logs from your friends list",
+    "message": "Hebe Logs deiner Freunde hervor",
     "description": "Popup hint under the friends' logs toggle."
   },
   "popupShowMine": {
-    "message": "Show my logs",
+    "message": "Meine Logs anzeigen",
     "description": "Popup toggle that shows the user's own logs at the top of cache pages."
   },
   "popupShowMineHint": {
-    "message": "Highlight your own logs on cache pages",
+    "message": "Hebe eigene Logs auf der Cacheseite hervor",
     "description": "Popup hint under the own logs toggle."
   },
   "popupLimitLabel": {
-    "message": "Friends logs limit",
+    "message": "Logs von Freunden Limit",
     "description": "Popup label for the menu that picks how many friends' logs to show."
   },
   "popupLimitOption": {
-    "message": "$COUNT$ logs",
+    "message": "$COUNT$ Logs",
     "description": "Option in the popup limit menu. COUNT is 5, 10, 20, 50 or 100.",
     "placeholders": {
       "count": {
@@ -50,23 +50,23 @@
     }
   },
   "popupLimitHint": {
-    "message": "Maximum number of friends' logs to display",
+    "message": "Maximal anzuzeigende Logs von Freunden",
     "description": "Popup hint under the limit menu."
   },
   "popupRate": {
-    "message": "Rate extension",
+    "message": "Erweiterung bewerten",
     "description": "Popup footer link to the store page to rate the extension."
   },
   "popupReport": {
-    "message": "Report issue",
+    "message": "Problem melden",
     "description": "Popup footer link to the GitHub issues page."
   },
   "cacheFriendsLog": {
-    "message": "1 Friend Log",
+    "message": "1 Log von einem Freund",
     "description": "Header on the cache page above a single friend log."
   },
   "cacheFriendsLogs": {
-    "message": "$COUNT$ Friends Logs",
+    "message": "$COUNT$ Logs von Freunden",
     "description": "Header on the cache page above the friends' logs when there are 0 or 2 or more. COUNT is the number of logs.",
     "placeholders": {
       "count": {
@@ -76,15 +76,15 @@
     }
   },
   "cacheMyLog": {
-    "message": "My Log",
+    "message": "Mein Log",
     "description": "Header on the cache page above the user's own log when there is one."
   },
   "cacheMyLogs": {
-    "message": "My Logs",
+    "message": "Meine Logs",
     "description": "Header on the cache page above the user's own logs when there are several."
   },
   "cacheLogbook": {
-    "message": "Logbook",
+    "message": "Logbuch",
     "description": "Header on the cache page above the site's own logbook, after the extension's logs."
   },
   "cacheErrorLead": {
